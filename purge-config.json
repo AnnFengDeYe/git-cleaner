@@ -1,0 +1,13 @@
+{
+  "files_to_purge": [
+  ],
+  "patterns_to_purge": [
+  ],
+  "settings": {
+    "require_clean_workdir": true,
+    "create_backup": true,
+    "backup_suffix": "backup-purge",
+    "use_filter_repo": true,
+    "force_gc": true
+  }
+}
