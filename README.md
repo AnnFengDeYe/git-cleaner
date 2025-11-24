@@ -1,4 +1,4 @@
-# Git Cleaner (BiliBili: 安枫的叶)
+# Git Cleaner (YouTube: 安枫的叶)
 
 **Version: v1.0.0** | **Created: 2025-10-19**
 
@@ -36,14 +36,21 @@ pip install -r requirements.txt
 ### 基本使用
 
 ```bash
-# 清理当前项目
+# 方式 1: 在 git-cleaner 目录下执行，清理当前目录
 python git-cleaner.py
 
-# 清理指定项目
-python git-cleaner.py --repo /path/to/your/project
+# 方式 2: 在任意位置执行，指定要清理的项目路径
+python /path/to/git-cleaner/git-cleaner.py --repo /path/to/your/project
+
+# 方式 3: 进入需要清理的项目目录，指定 git-cleaner.py 的完整路径，清理当前目录
+cd /path/to/your/project
+python /path/to/git-cleaner/git-cleaner.py --repo .
+
+# 或者使用波浪号 ~ 表示用户目录
+python ~/Desktop/github-project/git-cleaner/git-cleaner.py --repo .
 
 # 预览模式（不执行任何操作）
-python git-cleaner.py --dry-run
+python /path/to/git-cleaner/git-cleaner.py --dry-run
 ```
 
 ## 📖 使用示例
@@ -190,6 +197,12 @@ A: 工具会在执行前创建备份分支，你可以随时切换回去。
 **Q: 如何添加自定义文件模式？**  
 A: 在 `cleaner-config.json` 的 `Custom` 类别中添加你需要的文件模式，支持通配符、目录和精确文件名。
 
+**Q: git-cleaner.py 不在当前目录，如何清理其他项目？**  
+A: 有两种方式：  
+1. 使用 `--repo` 参数指定项目路径：`python /path/to/git-cleaner.py --repo /path/to/your/project`  
+2. 进入项目目录后执行：`cd /path/to/your/project && python ~/Desktop/github-project/git-cleaner/git-cleaner.py --repo .`  
+注意：`--repo .` 表示清理当前目录，也可以省略该参数（默认就是当前目录）
+
 ## 🛠️ 技术实现
 
 ### 技术栈
@@ -245,7 +258,7 @@ git-cleaner/
 
 ## 📞 联系方式
 
-- **BiliBili**: https://space.bilibili.com/295283060?spm_id_from=333.788.0.0
+- **YouTube**: https://www.youtube.com/@%E5%AE%89%E6%9E%AB%E7%9A%84%E5%8F%B6
 
 ## 📄 License
 
