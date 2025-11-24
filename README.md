@@ -2,7 +2,11 @@
 
 **Version: v1.0.0** | **Created: 2025-10-19**
 
-一个用于清理 Git 仓库中不需要的文件的命令行工具。
+一个用于清理 Git 仓库中不需要的文件的命令行工具集。
+
+包含两个独立工具：
+- **git-cleaner.py** - 安全清理工具（推荐日常使用）
+- **git-cleaner-purge.py** - 历史清理工具（仅限紧急情况）
 
 ## 🎯 项目背景
 
@@ -18,12 +22,23 @@
 
 ## ✨ 功能特性
 
-- 🔍 **自动检测**：扫描 Git 仓库中已提交的常见隐藏文件和临时文件（支持的文件类型在代码中配置）
-- 🗑️ **安全移除**：从 Git 仓库中移除指定文件，同时保留本地副本
+### git-cleaner.py（安全清理工具）
+
+- 🔍 **自动检测**：扫描 Git 仓库中已提交的常见隐藏文件和临时文件
+- 🗑️ **安全移除**：从 Git 索引中移除文件，同时保留本地副本
 - 📝 **智能配置**：自动更新 `.gitignore` 文件，防止再次提交
-- 🎨 **交互式选择**：提供友好的命令行界面，选择要清理的文件
+- 🎨 **交互式选择**：提供友好的命令行界面
 - 🔒 **安全备份**：执行前自动创建备份分支
-- 👀 **预览模式**：支持 `--dry-run`，先查看结果再决定
+- 👀 **预览模式**：支持 `--dry-run`
+
+### git-cleaner-purge.py（历史清理工具）
+
+- ⚠️ **彻底删除**：从所有分支的 Git 历史中彻底删除文件
+- 🔐 **多重安全**：工作区检查、完整备份、二次确认
+- 📊 **影响分析**：预估影响的分支数和提交数
+- 🗜️ **自动压缩**：强制垃圾回收，释放磁盘空间
+- 📈 **详细报告**：显示清理前后的仓库大小对比
+- 🚨 **危险警告**：红色面板突出操作危险性
 
 ## 🚀 快速开始
 
@@ -175,10 +190,19 @@ git checkout backup-YYYYMMDD-HHMMSS
 
 ## ⚠️ 注意事项
 
+### git-cleaner.py
+
 - ✅ 工具使用 `git rm --cached`，**只从 Git 索引中移除文件，本地文件会保留**
 - ✅ 执行前会自动创建备份分支，可随时回滚
 - ⚠️ 执行后需要推送到远程仓库，团队成员需要拉取更新
-- ⚠️ 如需清理历史记录（减小仓库大小），请使用 `git filter-repo`
+
+### git-cleaner-purge.py
+
+- 🚨 **危险操作**：会重写 Git 历史，操作不可逆！
+- 🚨 **团队影响**：所有团队成员需要重新克隆仓库
+- 🚨 **强制推送**：需要使用 `git push --force` 覆盖远程历史
+- ✅ 执行前会创建完整仓库备份，可以恢复
+- ⚠️ **仅限紧急情况**：误提交敏感信息、误提交大文件等
 
 ## 💡 常见问题
 
@@ -202,6 +226,35 @@ A: 有两种方式：
 1. 使用 `--repo` 参数指定项目路径：`python /path/to/git-cleaner.py --repo /path/to/your/project`  
 2. 进入项目目录后执行：`cd /path/to/your/project && python ~/Desktop/github-project/git-cleaner/git-cleaner.py --repo .`  
 注意：`--repo .` 表示清理当前目录，也可以省略该参数（默认就是当前目录）
+
+**Q: 什么时候需要使用 git-cleaner-purge.py？**  
+A: 仅限紧急情况：  
+1. 误提交了敏感信息（密钥、密码、API Token）  
+2. 误提交了大文件导致仓库体积过大  
+3. 需要彻底删除某些历史文件  
+
+日常使用请优先选择 git-cleaner.py！
+
+**Q: git-cleaner-purge.py 如何使用？**  
+A: 基本用法：
+```bash
+# 预览模式（强烈推荐先预览）
+python git-cleaner-purge.py --files secret.key --dry-run
+
+# 删除单个文件
+python git-cleaner-purge.py --files secret.key
+
+# 删除多个文件
+python git-cleaner-purge.py --files file1.txt --files file2.log
+
+# 跨目录使用
+cd /path/to/your/project
+python ~/path/to/git-cleaner-purge.py --files secret.key
+```
+
+执行后需要：
+1. 强制推送：`git push origin --force --all`
+2. 通知团队成员重新克隆仓库
 
 ## 🛠️ 技术实现
 
@@ -229,10 +282,11 @@ class GitCleaner:
 
 ```
 git-cleaner/
-├── git-cleaner.py         # 主程序
-├── cleaner-config.json    # 配置文件
-├── examples.py            # 使用示例
-├── demo.sh                # 演示脚本
+├── git-cleaner.py         # 安全清理工具（推荐日常使用）
+├── git-cleaner-purge.py   # 历史清理工具（仅限紧急情况）
+├── cleaner-config.json    # git-cleaner.py 配置文件
+├── purge-config.json      # git-cleaner-purge.py 配置文件
+├── examples.txt           # 使用示例
 ├── requirements.txt       # Python 依赖
 ├── README.md              # 项目文档
 └── .gitignore             # Git 忽略配置
